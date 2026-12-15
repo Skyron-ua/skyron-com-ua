@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+<title>Деталі товару — Skyron.ua</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css" />
+
+<!-- Meta Pixel Base Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '922837707259752'); // Твой Pixel ID
+// ⚠️ fbq('track', 'PageView') УБРАНО — вызывается в script.js
+</script>
+<noscript>
+<img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=922837707259752&ev=PageView&noscript=1"/>
+</noscript>
+<!-- End Meta Pixel Base Code -->
+
+<!-- TikTok Pixel Code -->
+<script>
+  !function (w, d, t) {
+    w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=r+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+    ttq.load('D4OBCO3C77U7MI8IQKIG');
+    // ⚠️ ttq.page() УБРАНО — вызывается в script.js
+  }(window, document, 'ttq');
+</script>
+<!-- End TikTok Pixel Code -->
+
+<style>
+body { overflow-x: hidden; background-color: #ffffff; color: #222222; }
+
+.floating-messengers {
+position: fixed;
+right: 16px;
+bottom: 80px;
+display: flex;
+flex-direction: column;
+gap: 16px;
+z-index: 9999;
+}
+.messenger-btn {
+width: 54px; height: 54px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 24px;
+color: white;
+box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+transition: all 0.3s ease;
+}
+.telegram-btn { background: #0088cc; }
+.viber-btn { background: #7c529e; }
+
+/* АДАПТИВНА СІТКА ДЛЯ ПК */
+.product-container {
+display: grid;
+grid-template-columns: 1fr;
+gap: 20px;
+}
+@media (min-width: 992px) {
+.product-container {
+grid-template-columns: 1.1fr 0.9fr; 
+gap: 50px;
+align-items: start;
+padding: 20px 0;
+}
+.product-left { position: sticky; top: 100px; }
+}
+
+/* --- СТИЛИ ДЛЯ ФОТО --- */
+.img-wrap {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #f9f9fa;
+    aspect-ratio: 3 / 4;
+    max-height: 720px;
+    margin: 0 auto;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+#mainImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+@media (max-width: 991px) {
+    .img-wrap {
+        max-height: 560px;
+        aspect-ratio: 4 / 5;
+    }
+}
+
+/* --- ПК МОНИТОРЫ (МЕДИА-ЗАПРОСЫ) --- */
+@media (min-width: 992px) {
+    .img-wrap {
+        aspect-ratio: auto;
+        max-width: 100%; 
+        max-height: 80vh;
+        background: transparent;
+    }
+
+    #mainImage {
+        width: auto;
+        max-width: 100%;
+        max-height: 80vh;
+        object-fit: contain;
+    }
+}
+
+/* БЕЙДЖ ЗНИЖКИ */
+.discount-badge-on-img {
+position: absolute;
+top: 16px;
+left: 16px;
+background: #e63946;
+color: white;
+padding: 6px 12px;
+font-size: 0.95rem;
+font-weight: 800;
+border-radius: 8px;
+z-index: 99;
+display: none;
+box-shadow: 0 4px 10px rgba(230,57,70,0.3);
+}
+
+.carousel-btn {
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+background: rgba(0,0,0,0.3);
+color: white;
+border: none;
+width: 42px;
+height: 42px;
+border-radius: 50%;
+cursor: pointer;
+backdrop-filter: blur(4px);
+transition: background 0.2s;
+}
+.carousel-btn:hover { background: rgba(0,0,0,0.5); }
+.prev { left: 12px; }
+.next { right: 12px; }
+
+.product-main-title {
+font-size: 1.8rem;
+font-weight: 800;
+margin: 0 0 12px 0;
+line-height: 1.25;
+color: #222;
+}
+@media (min-width: 992px) {
+.product-main-title { font-size: 2.2rem; }
+}
+
+.price-block {
+display: flex;
+flex-direction: column;
+gap: 4px;
+margin-bottom: 20px;
+}
+.price-row {
+display: flex;
+align-items: baseline;
+gap: 12px;
+}
+.price { font-size: 1.9rem; font-weight: 800; color: #ff3b30; }
+.old-price {
+font-size: 1.3rem;
+color: #999;
+text-decoration: line-through;
+font-weight: 600;
+}
+.mini-meta {
+font-size: 0.9rem;
+color: #666;
+display: flex;
+gap: 16px;
+margin-top: 6px;
+}
+
+.order-box-main {
+background: #f8f9fa;
+padding: 18px;
+border-radius: 18px;
+border: 1px solid #eaeaea;
+margin-bottom: 16px;
+}
+.order-box-main h3 { font-size: 1.1rem; margin: 0 0 12px 0; font-weight: 800; display: flex; align-items: center; gap: 6px; color: #222; }
+.size-form-row { display: flex; gap: 14px; margin-bottom: 14px; }
+.size-input-group {
+flex: 1;
+display: flex;
+align-items: center;
+background: white;
+border: 1px solid #ddd;
+border-radius: 12px;
+padding: 4px 12px;
+}
+.size-input-group label { font-size: 0.85rem; font-weight: 700; color: #666; margin-right: 8px; }
+.size-input-group input { width: 100%; border: none; padding: 10px 0; font-size: 1.1rem; font-weight: 700; text-align: center; background: transparent; color: #222; }
+.size-input-group input:focus { outline: none; }
+
+#reserveBtn {
+width: 100%;
+padding: 16px;
+font-size: 1.2rem;
+font-weight: 800;
+background: linear-gradient(135deg, #28a745, #1e7e34);
+color: white;
+border: none;
+border-radius: 50px;
+box-shadow: 0 4px 14px rgba(40,167,69,0.3);
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+transition: transform 0.2s;
+}
+#reserveBtn:hover { transform: scale(1.01); }
+
+.order-box-quick {
+margin-bottom: 20px;
+}
+#quickOrderBtn {
+width: 100%;
+padding: 14px;
+font-size: 1.05rem;
+font-weight: 700;
+background: #000;
+color: #fff;
+border: 2px solid #000;
+border-radius: 50px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+transition: all 0.2s;
+}
+#quickOrderBtn:hover { background: transparent; color: #000; }
+
+.modal {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.6);
+align-items: center;
+justify-content: center;
+z-index: 10000;
+backdrop-filter: blur(4px);
+}
+.modal-content {
+position: relative;
+width: 100%;
+max-width: 400px;
+padding: 24px;
+border-radius: 20px;
+background: white;
+color: #222;
+margin: 0 12px;
+}
+#quickOrderModal input[type="tel"] {
+width: 100%;
+padding: 14px;
+font-size: 1.15rem;
+background: #f4f5f7;
+border: 1px solid #ddd;
+border-radius: 10px;
+text-align: center;
+margin-top: 10px;
+color: #222;
+box-sizing: border-box;
+}
+
+/* СТИЛИ ДЛЯ ПЛАШКИ-ПОДСКАЗКИ */
+.phone-hint {
+margin-top: 8px;
+margin-bottom: 14px;
+font-size: 0.85rem;
+color: #b45309;
+background: #fffbe3;
+padding: 8px 12px;
+border-radius: 8px;
+border: 1px solid #fef3c7;
+display: flex;
+align-items: center;
+gap: 6px;
+text-align: left;
+}
+
+#quickOrderModal .send-btn {
+width: 100%;
+padding: 14px;
+font-size: 1.1rem;
+font-weight: 700;
+background: linear-gradient(135deg, #0b6bff, #0056d2);
+color: white;
+border: none;
+border-radius: 50px;
+cursor: pointer;
+}
+.trust-triggers { display: flex; justify-content: space-between; margin: 10px 0 14px; font-size: 0.8rem; color: #666; }
+.product-preview { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding: 8px; background: #f8f9fa; border-radius: 10px; }
+.product-preview img { width: 45px; height: 60px; object-fit: cover; border-radius: 6px; }
+.product-preview h4 { margin: 0; font-size: 0.9rem; color: #222; }
+.product-preview .price { font-size: 0.95rem; font-weight: bold; }
+.close { position: absolute; top: 10px; right: 14px; font-size: 28px; color: #888; cursor: pointer; background: none; border: none; }
+
+.trust-badges { background: #f8f9fa; padding: 12px; border-radius: 12px; text-align: center; font-size: 0.9rem; color: #555; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+<div class="container header-inner">
+<a class="logo" href="index.html">Skyron</a>
+<nav class="nav">
+<a href="index.html#advantages">Переваги</a>
+<a href="catalog.html">Каталог</a>
+<a href="contacts.html">Контакти</a>
+</nav>
+<div class="header-actions">
+<a href="cart.html" class="cart-link">🛒 <span id="cartBadge" class="cart-badge" style="display:none;">0</span></a>
+</div>
+</div>
+</header>
+
+<main class="container">
+<div class="product-container" id="product-size-selection">
+  
+  <div class="product-left">
+    <div class="product-frame">
+      <div class="img-wrap">
+        <div class="discount-badge-on-img" id="photoDiscountBadge"></div>
+        <img src="https://placehold.co/600x800?text=Product" alt="Фото товару" id="mainImage">
+        <button id="prevBtn" class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+        <button id="nextBtn" class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <div class="swatches" id="swatches" style="margin-top: 12px;"></div>
+    </div>
+  </div>
+
+  <div class="product-right">
+    <div class="product-main-card">
+      <h1 id="productTitle" class="product-main-title">Назва товару</h1>
+      
+      <div class="price-block">
+        <div class="price-row" id="productPrice">
+          <div class="price">Завантаження...</div>
+        </div>
+        <div class="mini-meta">
+          <span>🔥 Акція до кінця доби</span>
+          <span>🏆 4.9 ★ (700+ замовлень)</span>
+        </div>
+      </div>
+
+      <div class="order-box-main">
+        <h3><i class="fas fa-ruler-combined"></i> Оберіть свій розмір:</h3>
+        <div class="size-form-row">
+          <div class="size-input-group">
+            <label for="product-height">Зріст</label>
+            <input type="number" id="product-height" placeholder="см" min="168" max="200">
+          </div>
+          <div class="size-input-group">
+            <label for="product-weight">Вага</label>
+            <input type="number" id="product-weight" placeholder="кг" min="57" max="130">
+          </div>
+        </div>
+        <button id="reserveBtn">
+          <i class="fas fa-shopping-bag"></i> КУПИТИ ЗАРАЗ
+        </button>
+      </div>
+
+      <div class="order-box-quick">
+        <button id="quickOrderBtn">
+          <i class="fas fa-bolt"></i> Замовити в 1 клік (залиште свій номер телефону)
+        </button>
+      </div>
+
+      <p id="productDescription" style="font-size: 1rem; color: #444; line-height: 1.5; margin-top: 14px;">Опис товару...</p>
+      
+      <ul id="productFeatures" class="advantages-card"></ul>
+      <div id="clientPhotosBlock"></div>
+      <div id="sellingBlock"></div>
+      <div id="sizeTable" style="display:none;"></div>
+
+      <div class="trust-badges">
+        🚚 Нова Пошта 1–3 дні • 🔁 Обмін 14 днів • 🛡️ Оплата у відділенні
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<div id="addToCartModal" class="modal">
+<div class="modal-content">
+<h3>Товар додано до кошика!</h3>
+<div class="modal-buttons">
+<button class="continue">Продовжити покупки</button>
+<button class="go-cart">До кошика</button>
+</div>
+</div>
+</div>
+
+<div id="choiceModal" class="modal" style="display:none;">
+<div class="modal-content">
+<button id="choiceClose" class="close">×</button>
+<h3>Розмір заброньовано!</h3>
+<div class="product-preview">
+<img id="previewImageChoice" src="https://placehold.co/80x120?text=Product" alt="Прев'ю">
+<div class="info">
+<h4 id="previewTitleChoice">Назва товару</h4>
+<div class="price" id="previewPriceChoice">0 грн</div>
+</div>
+</div>
+<p>Що робимо далі?</p>
+<button id="choiceQuickBtn" class="btn-choice quick">Швидке замовлення</button>
+<button id="choiceCartBtn" class="btn-choice to-cart">Оформити замовлення</button>
+</div>
+</div>
+
+<div id="quickOrderModal" class="modal">
+<div class="modal-content">
+<button id="closeQuickModal" class="close">×</button>
+<h3>Замовити в 1 клік</h3>
+<div class="product-preview">
+<img id="previewImage" src="https://placehold.co/80x120?text=Product" alt="Прев'ю">
+<div class="info">
+<h4 id="previewTitle">Назва товару</h4>
+<div class="price" id="previewPrice">0 грн</div>
+</div>
+</div>
+<p style="margin-bottom: 0;">Введіть номер телефону:</p>
+<input type="tel" id="quickPhone" placeholder="+38(0XX) XXX-XX-XX" />
+<div class="phone-hint">
+  <span>⚠️</span> Будь ласка, перевірте правильність номера, щоб ми змогли підтвердити замовлення.
+</div>
+<div class="trust-triggers">
+<div><i class="fas fa-shield-alt"></i> Без передоплати</div>
+<div><i class="fas fa-truck"></i> Швидка відправка</div>
+</div>
+<button id="sendQuickOrder" class="send-btn">Підтвердити замовлення</button>
+</div>
+</div>
+
+<div class="floating-messengers">
+<a href="https://t.me/Skyron_ua" target="_blank" class="messenger-btn telegram-btn" aria-label="Telegram">
+<i class="fab fa-telegram-plane"></i>
+</a>
+<a href="https://invite.viber.com/?g2=..." target="_blank" class="messenger-btn viber-btn" aria-label="Viber">
+<i class="fab fa-viber"></i>
+</a>
+</div>
+
+<footer class="site-footer" style="padding: 20px 0; background: #f8f9fa; text-align: center; border-top: 1px solid #eaeaea; margin-top: 40px;">
+<div class="container">
+<p>Skyron.ua — швидко, якісно, надійно. © <span id="year">2026</span></p>
+</div>
+</footer>
+
+<!-- Подключение библиотеки IMask -->
+<script src="https://unpkg.com/imask"></script>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+
+<!-- Подключение маски и валидации к quickPhone -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const phoneInput = document.getElementById('quickPhone');
+
+  if (phoneInput) {
+    // Подключаем правильную маску +38(0XX) XXX-XX-XX
+    const phoneMask = IMask(phoneInput, {
+      mask: '+{38}(000) 000-00-00',
+      lazy: false
+    });
+
+    const sendBtn = document.getElementById('sendQuickOrder');
+    if (sendBtn) {
+      sendBtn.addEventListener('click', function (e) {
+        // Проверка на полные 12 цифр
+        if (phoneMask.unmaskedValue.length < 12) {
+          e.preventDefault();
+          e.stopPropagation();
+          alert('Будь ласка, введіть повний номер телефону!');
+          phoneInput.focus();
+        }
+      }, true); // перехватываем клик перед обработчиками в script.js
+    }
+  }
+});
+</script>
+
+<!-- Розрахунок відсотка знижки -->
+<script>
+(function() {
+  function renderDiscountBadge() {
+    const badgeEl = document.getElementById('photoDiscountBadge');
+    if (!badgeEl) return;
+
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get('id');
+
+      if (productId && typeof CONFIG !== 'undefined' && CONFIG.PRODUCTS) {
+        const currentProduct = CONFIG.PRODUCTS.find(p => p.id === productId);
+
+        if (currentProduct && currentProduct.old_price && currentProduct.old_price > currentProduct.price) {
+          const discount = Math.round(((currentProduct.old_price - currentProduct.price) / currentProduct.old_price) * 100);
+          if (discount > 0) {
+            badgeEl.innerText = `-${discount}%`;
+            badgeEl.style.display = 'block';
+            return;
+          }
+        }
+      }
+    } catch (e) {
+      console.log("Помилка розрахунку знижки:", e);
+    }
+    badgeEl.style.display = 'none';
+  }
+
+  document.addEventListener('DOMContentLoaded', renderDiscountBadge);
+
+  const targetPriceBlock = document.getElementById('productPrice');
+  if (targetPriceBlock) {
+    const observer = new MutationObserver(renderDiscountBadge);
+    observer.observe(targetPriceBlock, { childList: true, subtree: true });
+  }
+})();
+</script>
+</body>
+</html>
