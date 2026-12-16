@@ -360,7 +360,7 @@ const CONFIG = {
     },
     {
       "id": "Atlas",
-      "name": "Зимова куртка Montana",
+      "name": "Зимова куртка Atlas",
       "sku": "RA 2497",
       "features": [
         "‼️ Розпродаж останніх розмірів",
