@@ -460,10 +460,21 @@ if (featuresList) {
   /* =========================
     Ховаємо зріст / вагу для шапок
   ========================= */
-  const noSizeProducts = ["balaklava", "shapka-baf"];
-  if (noSizeProducts.includes(productId)) {
-    const formRow = document.querySelector(".form-row");
-    if (formRow) formRow.style.display = "none";
+  const noSizeProducts = ["balaklava", "shapka-baf", "shapka", "beanie", "hat"];
+  const isNoSize = noSizeProducts.includes(productId);
+
+  if (isNoSize) {
+    // Скрываем поля роста и веса
+    const sizeFormRow = document.querySelector(".size-form-row");
+    if (sizeFormRow) sizeFormRow.style.display = "none";
+
+    // Скрываем заголовок "Оберіть свій розмір:"
+    const sizeTitle = document.querySelector(".order-box-main h3");
+    if (sizeTitle) sizeTitle.style.display = "none";
+
+    // Убираем ограничения на всякий случай
+    document.getElementById("product-height")?.removeAttribute("required");
+    document.getElementById("product-weight")?.removeAttribute("required");
   }
   /* =========================
     Selling block + таблиця
@@ -1038,13 +1049,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
    // Кнопка "КУПИТИ ЗАРАЗ" — відразу в кошик + перехід на cart.html
   reserveBtn.addEventListener("click", () => {
-      const h = parseInt(heightInput?.value?.trim() || "0", 10);
-      const w = parseInt(weightInput?.value?.trim() || "0", 10);
+      const params = new URLSearchParams(window.location.search);
+      const productId = params.get("id");
+      const noSizeProducts = ["balaklava", "shapka-baf", "shapka", "beanie", "hat"];
+      const isNoSize = noSizeProducts.includes(productId);
 
-      if (isNaN(h) || isNaN(w) || h < 168 || h > 200 || w < 57 || w > 130) {
-          alert("На жаль, модель розрахована на зріст (168–200 см) та вагу (57–130 кг)");
-          document.getElementById("product-size-selection")?.scrollIntoView({ behavior: "smooth", block: "center" });
-          return;
+      if (!isNoSize) {
+          const h = parseInt(heightInput?.value?.trim() || "0", 10);
+          const w = parseInt(weightInput?.value?.trim() || "0", 10);
+
+          if (isNaN(h) || isNaN(w) || h < 168 || h > 200 || w < 57 || w > 130) {
+              alert("На жаль, модель розрахована на зріст (168–200 см) та вагу (57–130 кг)");
+              document.getElementById("product-size-selection")?.scrollIntoView({ behavior: "smooth", block: "center" });
+              return;
+          }
       }
 
       // Додаємо товар в кошик
