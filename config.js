@@ -1789,7 +1789,7 @@ const CONFIG = {
         "❄️ Сезон: зима",
         "📦 Відправка Новою поштою накладеним платежем"
       ],
-      "price": 590,
+      "price": 549,
       "colors": [
         {
           "id": "khaki",
@@ -1810,8 +1810,8 @@ const CONFIG = {
           ]
         },*/
         {
-          "id": "camouflage",
-          "name": "Камуфляж",
+          "id": "green",
+          "name": "Зелений",
           "hex": "#78866b",
           "images": [
             "images/img.balaklava/7.png",
@@ -1831,7 +1831,7 @@ const CONFIG = {
           ]
         }
       ],
-      "old_price": 980
+      "old_price": 915
     },
     {
       "id": "shapka-baf",
