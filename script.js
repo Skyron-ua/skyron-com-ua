@@ -384,8 +384,8 @@ function buildCatalog(products, grid, isFeatured = false) {
     const firstColor = p.colors[0] || { name: "Стандарт", images: ["images/placeholder.jpg"] };
     const card = document.createElement("div");
     card.className = "card";
-    card.innerHTML = `
-<img src="${firstColor.images[0]}" alt="${p.name}">
+card.innerHTML = `
+<img src="${firstColor.images[0]}" alt="${p.name}" loading="lazy" decoding="async">
 <div class="meta">
 <div class="name">${p.name}</div>
 <div class="price">
@@ -709,8 +709,8 @@ if (product && CONFIG.CLIENT_PHOTOS && product.id in CONFIG.CLIENT_PHOTOS) {
           transition: transform 0.2s, box-shadow 0.2s;
         `;
 
-        card.innerHTML = `
-          <img src="${firstColor.images[0]}" alt="${p.name}" style="width:100%; aspect-ratio: 3/4; object-fit: cover; display:block;">
+                card.innerHTML = `
+          <img src="${firstColor.images[0]}" alt="${p.name}" loading="lazy" decoding="async" style="width:100%; aspect-ratio: 3/4; object-fit: cover; display:block;">
           <div style="padding: 12px 14px;">
             <div style="font-size: 14px; font-weight: 500; margin-bottom: 5px; line-height: 1.3; min-height: 36px;">${p.name}</div>
             <div style="font-size: 15px; font-weight: 600; color: #e63939;">
