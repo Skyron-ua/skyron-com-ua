@@ -1796,8 +1796,8 @@ const CONFIG = {
           "name": "Хакі",
           "hex": "#4B5320",
           "images": [
-            "images/img.balaklava/4.png",
-            "images/img.balaklava/3.png"
+            "images/img.balaklava/4.webp",
+            "images/img.balaklava/3.webp"
           ]
         },
          /*{
@@ -1805,8 +1805,8 @@ const CONFIG = {
           "name": "Чорний",
           "hex": "#111113ff",
           "images": [
-            "images/img.balaklava/1.png",
-            "images/img.balaklava/2.png"
+            "images/img.balaklava/1.webp",
+            "images/img.balaklava/2.webp"
           ]
         },*/
         {
@@ -1814,10 +1814,10 @@ const CONFIG = {
           "name": "Зелений",
           "hex": "#78866b",
           "images": [
-            "images/img.balaklava/7.png",
-            "images/img.balaklava/8.png",
-            "images/img.balaklava/5.png",
-            "images/img.balaklava/6.png"
+            "images/img.balaklava/7.webp",
+            "images/img.balaklava/8.webp",
+            "images/img.balaklava/5.webp",
+            "images/img.balaklava/6.webp"
           ]
         },
         {
@@ -1825,9 +1825,9 @@ const CONFIG = {
           "name": "Камуфляж Беж",
           "hex": "#e4e3beff",
           "images": [
-            "images/img.balaklava/13.png",
-            "images/img.balaklava/14.png",
-            "images/img.balaklava/15.png"
+            "images/img.balaklava/13.webp",
+            "images/img.balaklava/14.webp",
+            "images/img.balaklava/15.webp"
           ]
         }
       ],
