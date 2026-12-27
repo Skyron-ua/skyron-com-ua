@@ -497,7 +497,17 @@ const CONFIG = {
             "images/img.fjord/2.webp",
             "images/img.fjord/3.webp"
           ]
-        }
+        },
+        {
+          "id": "grey",
+          "name": "Сірий",
+          "hex": "#bbbbbb",
+          "images": [
+            "images/img.fjord/7.webp",
+            "images/img.fjord/8.webp",
+            "images/img.fjord/9.webp"
+          ]
+        },
       ],
       "old_price": 3380
     },
